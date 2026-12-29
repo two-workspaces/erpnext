@@ -2,16 +2,16 @@
 # break every deploy of this template at once. Bump deliberately; the entrypoint
 # backs up and migrates the site on the first boot of a new version. Release tags are
 # rebuilt in place (with newer Frappe), so the digest pins the image that was tested.
-FROM frappe/erpnext:v16.64.0@sha256:12344f66d69c50183c6873a2cd0a20f0377b9e3945fde724e958a3ee43cb0fde
+FROM frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
 
 # More Frappe apps, built into the image the way frappe_docker does it. FRAPPE_APPS
 # is a service variable (Railway passes it as a build arg): the Frappe HR template
 # sets "hrms"; the ERPNext template leaves it empty.
 ARG FRAPPE_APPS=""
 # upgrade: github frappe/hrms
-ARG HRMS_VERSION=v16.61.0
+ARG HRMS_VERSION=v16.62.0
 # upgrade: github frappe/helpdesk
-ARG HELPDESK_VERSION=v16.3.0
+ARG HELPDESK_VERSION=v16.4.0
 # The image keeps the built assets in assets/, outside sites/; linked back during the
 # build, the new app's bundles merge into them instead of replacing the manifest.
 # Helpdesk's frontend reads socketio_port from the bench config at build time (the
